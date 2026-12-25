@@ -1,0 +1,33 @@
+# Carbon intensity forecasting
+
+24-hour-ahead forecast of Great Britain's electricity carbon intensity
+(gCO2/kWh), using data from the [Carbon Intensity API](https://api.carbonintensity.org.uk).
+
+## Results (MAE on the last 60 days, lower is better)
+
+| Model | MAE |
+|---|---|
+| Baseline (same half-hour yesterday) | 35.2 |
+| LightGBM (lags, rolling statistics, calendar) | TODO |
+| LSTM (96 half-hours of history, time of day) | TODO |
+
+The split is chronological: training on the oldest data, the previous
+30 days for validation, and the last 60 days for testing.
+
+![Monitoring page](monitoring.png)
+
+## Run
+
+```bash
+pip install -r requirements.txt
+python -m src.download
+python -m src.baseline
+python -m src.train_lgbm
+python -m src.train_lstm
+streamlit run app.py
+```
+
+## Limitations
+- No weather or wind forecast as input.
+- Monitoring is local; the project is not deployed and does not retrain automatically.
+- Results change when the data is downloaded again, because the period moves.
